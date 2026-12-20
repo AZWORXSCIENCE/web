@@ -1,0 +1,53 @@
+{
+  "status": "NORMALIZED_PROPOSAL_EXTERNAL_RESEARCH_PENDING",
+  "governance": {
+    "validation_level": "L0",
+    "license": "NOASSERTION",
+    "independent_scientific_review": "PENDING",
+    "rights_review": "DEFERRED",
+    "independent_security_review": "PENDING"
+  },
+  "files": {
+    "ACCEPTANCE_CASES.json": {
+      "sha256": "c37ea1b21fe5d851781636b5446668505d52723041be7beab31a041e4ccb74a7",
+      "bytes": 8722
+    },
+    "CONTRACT_PROPOSAL.json": {
+      "sha256": "c3f8232348380acbb122cebb2c2cb926829caf32152426f3ff8fdd664c5f33ec",
+      "bytes": 2367
+    },
+    "IMPLEMENTATION_HANDOFF.md": {
+      "sha256": "af7a0188f971d1b3f96fe56633b115c5145d1dfdefa2abbfddcc18356f058a33",
+      "bytes": 1045
+    },
+    "INTAKE_RECEIPT.json": {
+      "sha256": "ca87128071a72b1baf3369f593248986073754912558386ffdd058240200bb7b",
+      "bytes": 1120
+    },
+    "PAGE_INVENTORY.json": {
+      "sha256": "8db2177e0197b0e609daf7f5e7014ee2e5e4eb8af075b6f6cfcf2de439a94375",
+      "bytes": 2562
+    },
+    "REFERENCES.bib": {
+      "sha256": "496effee15b4e50280b94b00b817f6f0e97cb87ac8d5e0476ca1207d760f51a0",
+      "bytes": 3155
+    },
+    "RESEARCH_REPORT.md": {
+      "sha256": "9c4ab1ba2b349d9819a1cf04bb4800a6d66ce0211de28426cf846add03621a15",
+      "bytes": 1422
+    },
+    "REUSE_MATRIX.json": {
+      "sha256": "438f04b8383d2db282e874c7a74495752f8eaefe36cd0324bb6e751f5a753d9f",
+      "bytes": 3488
+    },
+    "RISK_REGISTER.md": {
+      "sha256": "fa7b3bcf1369d012972cd612d9038263644e04eabb4afce8aa2a93bfc4709bd3",
+      "bytes": 1327
+    },
+    "SOURCE_REGISTRY.json": {
+      "sha256": "9a69dd7e05bafa35303b1b261b89ae158836323b85566a65980a205b2cd429ac",
+      "bytes": 6854
+    }
+  },
+  "application_acceptance": "NOT_RUN"
+}

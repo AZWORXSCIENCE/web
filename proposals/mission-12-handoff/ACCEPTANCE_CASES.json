@@ -1,0 +1,158 @@
+{
+  "status": "NOT_RUN",
+  "cases": [
+    {
+      "id": "WEB-01",
+      "objective": "Accessible page inventory and navigation",
+      "fixture": "10-route inventory; desktop/mobile mock fixtures",
+      "procedure": "Open every route, navigate via keyboard, browser back/forward and invalid route",
+      "pass_criterion": "All ten reachable; logical headings, named navigation and accessible not-found",
+      "status": "NOT_RUN",
+      "evidence_required": "Record commit, fixture digest, procedure/tool/device, actual result and artifact; no pass until executed."
+    },
+    {
+      "id": "WEB-02",
+      "objective": "Pinned discipline and concept metadata",
+      "fixture": "trusted 16/96/188 baseline plus missing/stale fixture",
+      "procedure": "Compare catalog IDs and ownership to pinned snapshot and switch stale fixture",
+      "pass_criterion": "Exact IDs and structural counts, missing/stale distinctly labeled, no invented metadata",
+      "status": "NOT_RUN",
+      "evidence_required": "Record commit, fixture digest, procedure/tool/device, actual result and artifact; no pass until executed."
+    },
+    {
+      "id": "WEB-03",
+      "objective": "Read-only API contract integration",
+      "fixture": "pinned OpenAPI and local adapter; invalid query and non-GET",
+      "procedure": "Exercise four GET endpoints, parameter limits, denied non-GET",
+      "pass_criterion": "Contract conformance; no mutations or external host",
+      "status": "NOT_RUN",
+      "evidence_required": "Record commit, fixture digest, procedure/tool/device, actual result and artifact; no pass until executed."
+    },
+    {
+      "id": "WEB-04",
+      "objective": "Search with deterministic results",
+      "fixture": "same metadata with permuted ingestion order, ties, unknown and non-ASCII input",
+      "procedure": "Run repeated exact ID and normalized label search in both locales",
+      "pass_criterion": "Same ordered IDs under stable tie-break; unknown returns explicit empty",
+      "status": "NOT_RUN",
+      "evidence_required": "Record commit, fixture digest, procedure/tool/device, actual result and artifact; no pass until executed."
+    },
+    {
+      "id": "WEB-05",
+      "objective": "Prerequisite and learning path view",
+      "fixture": "producer learning_order and prerequisite/dependent results",
+      "procedure": "Compare ordered IDs and edge direction against producer response",
+      "pass_criterion": "Exact order and direction; structural/non-curriculum notice",
+      "status": "NOT_RUN",
+      "evidence_required": "Record commit, fixture digest, procedure/tool/device, actual result and artifact; no pass until executed."
+    },
+    {
+      "id": "WEB-06",
+      "objective": "Exact provenance and L0/NOASSERTION",
+      "fixture": "source ref/revision/path/blob/digest and L0 NOASSERTION",
+      "procedure": "Inspect UI provenance and synthetic badge; inject mismatching digest",
+      "pass_criterion": "Every source field shown or explicitly unavailable; mismatches rejected",
+      "status": "NOT_RUN",
+      "evidence_required": "Record commit, fixture digest, procedure/tool/device, actual result and artifact; no pass until executed."
+    },
+    {
+      "id": "WEB-07",
+      "objective": "Empty, missing, truncated and error states",
+      "fixture": "all 8 producer statuses plus transport/loading/stale/missing",
+      "procedure": "Render each independently",
+      "pass_criterion": "Meaningful distinct visible/announced states; no false OK",
+      "status": "NOT_RUN",
+      "evidence_required": "Record commit, fixture digest, procedure/tool/device, actual result and artifact; no pass until executed."
+    },
+    {
+      "id": "WEB-08",
+      "objective": "English/Indonesian locale parity",
+      "fixture": "EN/ID translation inventory and missing label",
+      "procedure": "Navigate all routes, switch locales, compare keys",
+      "pass_criterion": "All UI strings parity; stable IDs unchanged; missing source translations explicit",
+      "status": "NOT_RUN",
+      "evidence_required": "Record commit, fixture digest, procedure/tool/device, actual result and artifact; no pass until executed."
+    },
+    {
+      "id": "WEB-09",
+      "objective": "Responsive layouts and theme",
+      "fixture": "320, 768, 1440 CSS px; light dark system",
+      "procedure": "Inspect all routes and zoom 200%; toggle themes",
+      "pass_criterion": "No unintended overflow/clipping; theme works without losing state",
+      "status": "NOT_RUN",
+      "evidence_required": "Record commit, fixture digest, procedure/tool/device, actual result and artifact; no pass until executed."
+    },
+    {
+      "id": "WEB-10",
+      "objective": "Keyboard, focus and screen reader checks",
+      "fixture": "keyboard and screen reader desktop/mobile",
+      "procedure": "Navigate search, filter, graph, dialogs and focus return",
+      "pass_criterion": "No trap; logical focus, names, roles, announced states; manual evidence",
+      "status": "NOT_RUN",
+      "evidence_required": "Record commit, fixture digest, procedure/tool/device, actual result and artifact; no pass until executed."
+    },
+    {
+      "id": "WEB-11",
+      "objective": "Reduced motion and performance bounds",
+      "fixture": "reduced motion preference and max-bound fixtures",
+      "procedure": "Disable motion; measure cold local load and interaction on recorded reference device",
+      "pass_criterion": "No required motion; record measured performance and compare pre-approved budget; no unmeasured pass",
+      "status": "NOT_RUN",
+      "evidence_required": "Record commit, fixture digest, procedure/tool/device, actual result and artifact; no pass until executed."
+    },
+    {
+      "id": "WEB-12",
+      "objective": "Local-only preview, no tracking or mutation",
+      "fixture": "offline network instrumentation and mutation attempt",
+      "procedure": "Load local preview, navigate all pages, inspect network/storage",
+      "pass_criterion": "No remote requests/credentials/tracking/mutation; loopback only",
+      "status": "NOT_RUN",
+      "evidence_required": "Record commit, fixture digest, procedure/tool/device, actual result and artifact; no pass until executed."
+    },
+    {
+      "id": "X12-01",
+      "objective": "Web uses exact visualization contract",
+      "fixture": "exact visualization proposal digest, mismatch fixture",
+      "procedure": "Web consumes owner interface; attempt mismatched schema digest",
+      "pass_criterion": "Matching version works; mismatch fails closed, no duplicate engine",
+      "status": "NOT_RUN",
+      "evidence_required": "Record commit, fixture digest, procedure/tool/device, actual result and artifact; no pass until executed."
+    },
+    {
+      "id": "X12-02",
+      "objective": "Metadata, source identity and producer status preserved",
+      "fixture": "exact producer bytes, identity and status; synthetic fixture",
+      "procedure": "Compare input and presented/returned source identity and classifications",
+      "pass_criterion": "Producer unchanged; no status substitution or claim inflation",
+      "status": "NOT_RUN",
+      "evidence_required": "Record commit, fixture digest, procedure/tool/device, actual result and artifact; no pass until executed."
+    },
+    {
+      "id": "X12-03",
+      "objective": "Accessibility and keyboard integration",
+      "fixture": "embedded graph + screen reader, navigation and keyboard",
+      "procedure": "Operate as part of Web page including focus return",
+      "pass_criterion": "No focus traps; semantic equivalents remain accessible",
+      "status": "NOT_RUN",
+      "evidence_required": "Record commit, fixture digest, procedure/tool/device, actual result and artifact; no pass until executed."
+    },
+    {
+      "id": "X12-04",
+      "objective": "Bounded rendering and error behavior",
+      "fixture": "max allowed, oversized and malformed graph/plot",
+      "procedure": "Run all from integrated Web view",
+      "pass_criterion": "Bounded or explicit rejection/truncation; safe diagnostic and recoverable UI",
+      "status": "NOT_RUN",
+      "evidence_required": "Record commit, fixture digest, procedure/tool/device, actual result and artifact; no pass until executed."
+    },
+    {
+      "id": "X12-05",
+      "objective": "Local preview with no public deployment",
+      "fixture": "loopback-only build and offline/network logs",
+      "procedure": "Start local preview; inspect requests and hosts",
+      "pass_criterion": "No public deployment, telemetry, mutation, or remote runtime calls",
+      "status": "NOT_RUN",
+      "evidence_required": "Record commit, fixture digest, procedure/tool/device, actual result and artifact; no pass until executed."
+    }
+  ]
+}
