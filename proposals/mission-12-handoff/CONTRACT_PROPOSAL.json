@@ -1,0 +1,85 @@
+{
+  "status": "PROPOSED_NOT_IMPLEMENTED",
+  "governance": {
+    "validation_level": "L0",
+    "license": "NOASSERTION",
+    "independent_scientific_review": "PENDING",
+    "rights_review": "DEFERRED",
+    "independent_security_review": "PENDING"
+  },
+  "visualization_contract_owner": "AZWORXSCIENCE/visualization",
+  "coordinated_handoff_path": "proposals/mission-12-handoff/CONTRACT_PROPOSAL.json",
+  "required_sha256": "236f05221bb3128f785f775ad209d43485725948f69949eaad9cf0444c7b76be",
+  "contract_ids": [
+    "visualization.graph-view.v0.1",
+    "visualization.plot-spec.v0.1",
+    "visualization.render-result.v0.1"
+  ],
+  "api": {
+    "repo": "api",
+    "ref": "4ce5c9434ac4f45dc8a7b5d916fa7c0a4b12f841",
+    "path": "candidate/mission11/openapi.json",
+    "sha": "8bc40d0b4a77e2356e81aa6364403ca372bda683"
+  },
+  "read_only_routes": [
+    "GET /v0.1/health",
+    "GET /v0.1/graph/snapshot",
+    "GET /v0.1/graph/query",
+    "GET /v0.1/agents/run-records/{run_id}"
+  ],
+  "query_parameters": {
+    "required": [
+      "snapshot_sha256",
+      "operation",
+      "max_depth",
+      "max_results"
+    ],
+    "optional": [
+      "concept_id",
+      "include_target"
+    ],
+    "operations": [
+      "get_node",
+      "prerequisites",
+      "dependents",
+      "learning_order"
+    ],
+    "max_depth": [
+      0,
+      64
+    ],
+    "max_results": [
+      1,
+      1000
+    ]
+  },
+  "producer_statuses": [
+    "OK",
+    "OK_EMPTY",
+    "OK_TRUNCATED",
+    "UNKNOWN_CONCEPT",
+    "INVALID_INPUT",
+    "INVALID_SNAPSHOT",
+    "UNSUPPORTED_SCHEMA",
+    "INTERNAL_VALIDATION_ERROR"
+  ],
+  "ui_transport_states": [
+    "LOADING",
+    "OFFLINE",
+    "STALE",
+    "MISSING",
+    "TRANSPORT_ERROR",
+    "REJECTED"
+  ],
+  "render_statuses": [
+    "RENDER_OK",
+    "RENDER_TRUNCATED",
+    "RENDER_REJECTED",
+    "RENDER_ERROR"
+  ],
+  "snapshot_sha256": "fd07a73557c00a6adc3dcb5a82a938a129caa99e6f51d9981f9509a6148c6abe",
+  "rules": [
+    "Validate exact producer schema and trusted pinned identity before display. Keep producer payload immutable. No public network endpoint. UI transport and render status never overwrite producer status. Use shared visualization owner contract, do not copy/fork it.",
+    "Search only pinned metadata; order by stable ID using locale-independent comparison; no fabricated translations. Learning order is structural, not curriculum."
+  ]
+}

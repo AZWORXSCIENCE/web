@@ -1,0 +1,141 @@
+{
+  "status": "PROPOSED",
+  "pages": [
+    {
+      "name": "Home",
+      "route": "/"
+    },
+    {
+      "name": "Scientific Library",
+      "route": "/library"
+    },
+    {
+      "name": "Discipline Detail",
+      "route": "/disciplines/:id"
+    },
+    {
+      "name": "Concept Detail",
+      "route": "/concepts/:id"
+    },
+    {
+      "name": "Knowledge Graph Explorer",
+      "route": "/graph"
+    },
+    {
+      "name": "Scientific Search",
+      "route": "/search"
+    },
+    {
+      "name": "Learning Paths",
+      "route": "/learning-paths"
+    },
+    {
+      "name": "Scientific Visualization Workspace",
+      "route": "/visualizations"
+    },
+    {
+      "name": "Provenance and Evidence",
+      "route": "/provenance"
+    },
+    {
+      "name": "About and Accessibility",
+      "route": "/about"
+    }
+  ],
+  "disciplines": [
+    {
+      "id": "mathematics",
+      "en": "Mathematics",
+      "id_label": "Matematika"
+    },
+    {
+      "id": "physics",
+      "en": "Physics",
+      "id_label": "Fisika"
+    },
+    {
+      "id": "chemistry",
+      "en": "Chemistry",
+      "id_label": "Kimia"
+    },
+    {
+      "id": "biology",
+      "en": "Biology",
+      "id_label": "Biologi"
+    },
+    {
+      "id": "statistics",
+      "en": "Statistics",
+      "id_label": "Statistika"
+    },
+    {
+      "id": "computer-science",
+      "en": "Computer Science",
+      "id_label": "Ilmu Komputer"
+    },
+    {
+      "id": "astronomy",
+      "en": "Astronomy",
+      "id_label": "Astronomi"
+    },
+    {
+      "id": "earth-science",
+      "en": "Earth Science",
+      "id_label": "Ilmu Bumi"
+    },
+    {
+      "id": "artificial-intelligence",
+      "en": "Artificial Intelligence",
+      "id_label": "Kecerdasan Buatan"
+    },
+    {
+      "id": "robotics",
+      "en": "Robotics",
+      "id_label": "Robotika"
+    },
+    {
+      "id": "quantum",
+      "en": "Quantum Science",
+      "id_label": "Ilmu Kuantum"
+    },
+    {
+      "id": "engineering",
+      "en": "Engineering",
+      "id_label": "Teknik"
+    },
+    {
+      "id": "energy",
+      "en": "Energy",
+      "id_label": "Energi"
+    },
+    {
+      "id": "materials-science",
+      "en": "Materials Science",
+      "id_label": "Ilmu Material"
+    },
+    {
+      "id": "neuroscience",
+      "en": "Neuroscience",
+      "id_label": "Neurosains"
+    },
+    {
+      "id": "aerospace",
+      "en": "Aerospace",
+      "id_label": "Dirgantara"
+    }
+  ],
+  "locales": [
+    "en",
+    "id"
+  ],
+  "themes": [
+    "light",
+    "dark",
+    "system"
+  ],
+  "breakpoints_css_px": [
+    320,
+    768,
+    1440
+  ]
+}

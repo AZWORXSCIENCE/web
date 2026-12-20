@@ -1,0 +1,28 @@
+{
+  "name": "@azworxscience/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AZWORXSCIENCE — The Scientific Knowledge Atlas (Svelte 5 + TypeScript + Vite static local shell).",
+  "license": "NOASSERTION",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@azworxscience/visualization": "file:../../../visualization/candidate/mission12"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^4.0.4",
+    "@testing-library/svelte": "^5.2.4",
+    "jsdom": "^25.0.1",
+    "svelte": "^5.14.4",
+    "svelte-check": "^4.1.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}
