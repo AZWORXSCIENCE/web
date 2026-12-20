@@ -17,8 +17,8 @@
       <table class="data-table">
         <thead>
           <tr>
-            <th>Field</th>
-            <th>Pinned Value</th>
+            <th>{appState.locale==="id"?"Kolom":"Field"}</th>
+            <th>{appState.locale==="id"?"Nilai terkunci":"Pinned Value"}</th>
           </tr>
         </thead>
         <tbody class="mono-sm">
@@ -43,10 +43,10 @@
       <table class="data-table">
         <thead>
           <tr>
-            <th>Stitch Screens</th>
-            <th>Inconsistent Token</th>
-            <th>Normalized Contract ID</th>
-            <th>Contract Rationale</th>
+            <th>{appState.locale==="id"?"Layar Stitch":"Stitch Screens"}</th>
+            <th>{appState.locale==="id"?"Token tidak konsisten":"Inconsistent Token"}</th>
+            <th>{appState.locale==="id"?"ID kontrak ternormalisasi":"Normalized Contract ID"}</th>
+            <th>{appState.locale==="id"?"Alasan kontrak":"Contract Rationale"}</th>
           </tr>
         </thead>
         <tbody>
@@ -55,7 +55,7 @@
               <td class="mono-sm">{row.screen}</td>
               <td class="mono-sm">{row.legacyToken}</td>
               <td class="mono-sm">{row.normalizedId}</td>
-              <td>{row.reason}</td>
+              <td>{appState.locale==="id"?["Kontrak memerlukan pengenal titik huruf kecil dan namespace synthetic.*.","Titik akhir yang tidak valid dihapus.","Slug dan prefiks disiplin diseragamkan pada seluruh layar.","Segmen angka yang tidak valid diganti dengan slug alfabetis."][SYNTHETIC_DATA_CORRECTIONS.indexOf(row)]:row.reason}</td>
             </tr>
           {/each}
         </tbody>

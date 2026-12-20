@@ -45,8 +45,8 @@
     <span class="badge badge-info">16 DISCIPLINES · 96 BASELINE</span>
   </div>
 
-  <div class="panel toolbar" role="region" aria-label="Library filters">
-    <div class="filter-group" role="group" aria-label="Category filter">
+  <div class="panel toolbar" role="region" aria-label={appState.locale==="id"?"Filter pustaka":"Library filters"}>
+    <div class="filter-group" role="group" aria-label={appState.locale==="id"?"Filter kategori":"Category filter"}>
       <button
         type="button"
         class="btn btn-sm"
@@ -80,7 +80,7 @@
         <option value="alpha">{t(appState.locale, 'sortAlpha')}</option>
       </select>
 
-      <div class="filter-group" role="group" aria-label="Layout view">
+      <div class="filter-group" role="group" aria-label={appState.locale==="id"?"Tampilan tata letak":"Layout view"}>
         <button
           type="button"
           class="btn btn-sm"

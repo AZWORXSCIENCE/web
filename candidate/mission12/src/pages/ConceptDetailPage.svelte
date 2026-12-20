@@ -40,13 +40,13 @@
       <span class="badge badge-error">UNKNOWN_CONCEPT</span>
       <h1>{t(appState.locale, 'conceptNotFoundTitle')}</h1>
       <p>{t(appState.locale, 'conceptNotFoundBody')}</p>
-      <p class="mono-sm">Requested ID: {conceptId}</p>
+      <p class="mono-sm">{appState.locale==="id"?"ID yang diminta: ":"Requested ID: "}{conceptId}</p>
       <a href="/search" class="btn btn-primary" onclick={(e) => go(e, '/search')}>
         {t(appState.locale, 'navSearch')}
       </a>
     </section>
   {:else}
-    <nav aria-label="Breadcrumb" class="breadcrumb mono-sm">
+    <nav aria-label={appState.locale==="id"?"Jejak navigasi":"Breadcrumb"} class="breadcrumb mono-sm">
       <a href="/library" onclick={(e) => go(e, '/library')}>{t(appState.locale, 'navLibrary')}</a>
       <span>/</span>
       {#if discipline}
@@ -64,7 +64,7 @@
         <span class="badge badge-info">{concept.status}</span>
         <span class="badge badge-warning">L0 · NOASSERTION</span>
         {#if appState.locale === 'id' && concept.idLabel === null}
-          <span class="badge badge-warning">{t(appState.locale, 'missingTranslationTag')}</span>
+          <span class="badge badge-warning">{concept.status==='PINNED_PRODUCER'?'Label sumber tidak tersedia · ID stabil':t(appState.locale, 'missingTranslationTag')}</span>
         {/if}
       </div>
 
@@ -132,6 +132,9 @@
           <dt>source_ref_id</dt>
           <dd>{concept.sourceRefId}</dd>
         </div>
+        <div><dt>repository</dt><dd>{source?.repository ?? t(appState.locale,"sourceUnavailable")}</dd></div>
+        <div><dt>raw_sha256</dt><dd>{source?.raw_sha256 ?? t(appState.locale,"sourceUnavailable")}</dd></div>
+        <div><dt>manifest_variant</dt><dd>{source?.manifest_variant ?? t(appState.locale,"sourceUnavailable")}</dd></div>
         <div><dt>revision</dt><dd>{source?.revision ?? t(appState.locale,'sourceUnavailable')}</dd></div>
         <div><dt>path</dt><dd>{source?.path ?? t(appState.locale,'sourceUnavailable')}</dd></div>
         <div><dt>git_blob_sha</dt><dd>{source?.git_blob_sha ?? t(appState.locale,'sourceUnavailable')}</dd></div>

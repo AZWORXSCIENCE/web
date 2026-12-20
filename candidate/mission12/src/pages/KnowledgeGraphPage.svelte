@@ -65,19 +65,19 @@
 
   function zoomIn(): void {
     zoom = Math.min(2, Number((zoom + 0.2).toFixed(2)));
-    appState.announce(`Graph zoom ${Math.round(zoom * 100)}%`);
+    appState.announce(`${appState.locale==='id'?'Perbesaran grafik':'Graph zoom'} ${Math.round(zoom * 100)}%`);
   }
 
   function zoomOut(): void {
     zoom = Math.max(0.5, Number((zoom - 0.2).toFixed(2)));
-    appState.announce(`Graph zoom ${Math.round(zoom * 100)}%`);
+    appState.announce(`${appState.locale==='id'?'Perbesaran grafik':'Graph zoom'} ${Math.round(zoom * 100)}%`);
   }
 
   function resetView(): void {
     zoom = 1;
     panX = 0;
     panY = 0;
-    appState.announce('Graph viewport reset to 100%');
+    appState.announce(appState.locale==='id'?'Tampilan grafik diatur ulang ke 100%':'Graph viewport reset to 100%');
   }
 
   function handleCanvasKeydown(e: KeyboardEvent): void {
@@ -92,19 +92,19 @@
       resetView();
     } else if (e.key === 'Escape') {
       selectedId = null;
-      appState.announce('Graph node selection cleared');
+      appState.announce(appState.locale==='id'?'Pilihan simpul dihapus':'Graph node selection cleared');
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
-      panX -= 32;
+      panX = Math.max(-graphOutput.viewBox.width,panX-32);
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      panX += 32;
+      panX = Math.min(graphOutput.viewBox.width,panX+32);
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
-      panY -= 24;
+      panY = Math.max(-graphOutput.viewBox.height,panY-24);
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
-      panY += 24;
+      panY = Math.min(graphOutput.viewBox.height,panY+24);
     }
   }
 
@@ -138,21 +138,19 @@
       <h1>{t(appState.locale, 'graphTitle')}</h1>
       <p class="sub">{t(appState.locale, 'graphSubtitle')}</p>
     </div>
-    <div class="status-pills">
+    <div class="status-pills" role="status" aria-live="polite">
       <span class="badge badge-info">
         {t(appState.locale, 'graphProducerStatus')}: {graphOutput.result.producer_result?.status}
       </span>
       <span
-        class="badge {graphOutput.result.render_status === 'RENDER_TRUNCATED'
-          ? 'badge-warning'
-          : 'badge-success'}"
+        class="badge {graphOutput.result.render_status === 'RENDER_OK' ? 'badge-success' : graphOutput.result.render_status === 'RENDER_TRUNCATED' ? 'badge-warning' : 'badge-error'}"
       >
         {t(appState.locale, 'graphRenderStatus')}: {graphOutput.result.render_status}
       </span>
     </div>
   </div>
 
-  <div class="panel toolbar" role="region" aria-label="Graph controls">
+  <div class="panel toolbar" role="region" aria-label={appState.locale==="id"?"Kontrol grafik":"Graph controls"}>
     <div class="control-group"><label class="label-sm" for="graph-scope">{t(appState.locale,'dataScope')}</label><select id="graph-scope" class="select compact" bind:value={dataScope} onchange={resetScope}><option value="synthetic">SYNTHETIC_EDUCATIONAL</option><option value="pinned">PINNED_PRODUCER</option></select></div>
     <div class="control-group"><label class="label-sm" for="graph-filter">{t(appState.locale,'navSearch')}</label><input class="input" id="graph-filter" type="search" bind:value={filterText}/></div>
     <div class="control-group"><label class="label-sm" for="graph-discipline">{t(appState.locale,'searchDisciplineFilter')}</label><select id="graph-discipline" class="select compact" bind:value={disciplineFilter}><option value="all">{t(appState.locale,'searchAllDisciplines')}</option>{#each DISCIPLINES as d}<option value={d.id}>{appState.locale==='id'?d.idLabel:d.en}</option>{/each}</select></div>
@@ -195,21 +193,22 @@
     </div>
   </div>
 
-  <p class="mono-sm">{graphOutput.result.data_class} · {graphOutput.nodes.length} / {producerSnapshot.ordered_concept_ids.length} · {graphOutput.edges.length} / {producerSnapshot.edges.length}</p>
-  {#if graphOutput.result.render_status==='RENDER_REJECTED'}<div role="alert" class="panel trunc-banner"><span>RENDER_REJECTED</span><span>{graphOutput.result.diagnostics[0]?.message}</span></div>{/if}
+  <p class="mono-sm" data-snapshot={producerSnapshot.snapshot_sha256} data-query={producerSnapshot.query_digest}>{graphOutput.result.data_class} · {graphOutput.nodes.length} / {producerSnapshot.ordered_concept_ids.length} · {graphOutput.edges.length} / {producerSnapshot.edges.length}</p>
+  {#if graphOutput.result.render_status==='RENDER_REJECTED'}<div role="alert" class="panel trunc-banner"><span>RENDER_REJECTED</span><span>{appState.locale==='id'?'Tampilan ditolak oleh validator.'+' ('+(graphOutput.result.diagnostics[0]?.code??'')+')':graphOutput.result.diagnostics[0]?.message}</span></div>{/if}
   {#if graphOutput.result.render_status === 'RENDER_TRUNCATED'}
     <div class="panel trunc-banner" role="status">
       <span class="badge badge-warning">RENDER_TRUNCATED</span>
-      <span>{graphOutput.result.diagnostics[0]?.message}</span>
+      <span>{appState.locale==='id'?'Tampilan dibatasi oleh renderer.'+' ('+(graphOutput.result.diagnostics[0]?.code??'')+')':graphOutput.result.diagnostics[0]?.message}</span>
     </div>
   {/if}
 
+  {#if graphOutput.nodes.length===0}<p role="status">{appState.locale==="id"?"Tidak ada simpul yang dapat ditampilkan.":"No nodes to display."}</p>{/if}
   <div class="workspace-grid">
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
     <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
     <section
       class="panel canvas-box"
-      aria-label="Interactive knowledge graph canvas. Use plus, minus, zero, arrow keys, and Escape."
+      aria-label={appState.locale==="id"?"Kanvas grafik interaktif. Gunakan tambah, kurang, nol, tombol panah, dan Escape.":"Interactive knowledge graph canvas. Use plus, minus, zero, arrow keys, and Escape."}
       tabindex="0"
       onkeydown={handleCanvasKeydown}
     >
@@ -223,7 +222,7 @@
           viewBox="0 0 {graphOutput.viewBox.width} {graphOutput.viewBox.height}"
           class="kg-svg"
           role="group"
-          aria-label="Directed prerequisite knowledge graph"
+          aria-label={appState.locale==="id"?"Grafik prasyarat berarah":"Directed prerequisite knowledge graph"}
         >
           <defs>
             <marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -233,7 +232,7 @@
           <g transform="translate({panX}, {panY}) scale({zoom})">
             {#each graphOutput.edges as edge}
               <path
-                d={edge.pathD}
+                data-prerequisite={edge.prerequisite_id} data-dependent={edge.dependent_id} d={edge.pathD}
                 fill="none"
                 stroke={selectedId === edge.prerequisite_id || selectedId === edge.dependent_id ? 'var(--color-primary)' : 'var(--color-outline)'}
                 stroke-width={selectedId === edge.prerequisite_id || selectedId === edge.dependent_id ? '2.25' : '1.25'}
@@ -245,7 +244,7 @@
             {#each graphOutput.nodes as node}
               <g
                 transform="translate({node.x}, {node.y})"
-                class="kg-node"
+                class="kg-node" data-concept-id={node.id}
                 role="button"
                 tabindex="0"
                 aria-pressed={nodeRole(node.id) === 'selected'}
@@ -309,7 +308,7 @@
           class="btn btn-primary btn-sm"
           onclick={(e) => go(e, `/concepts/${selectedConcept.id}`)}
         >
-          Open Concept Detail →
+          {appState.locale==="id"?"Buka detail konsep →":"Open Concept Detail →"}
         </a>
       {/if}
     </aside>
@@ -320,7 +319,7 @@
       <h2 id="kg-table-h">{t(appState.locale, 'graphToggleTable')}</h2>
       <ul class="visible-node-list">
         {#each graphOutput.result.accessible_alternative.concept_ids as id}
-          <li><button type="button" class="btn btn-sm" aria-pressed={selectedId === id} onclick={() => selectedId = id}>{labelFor(id)} · {id}</button></li>
+          <li data-concept-id={id}><button type="button" class="btn btn-sm" aria-pressed={selectedId === id} onclick={() => selectedId = id}>{labelFor(id)} · {id}</button></li>
         {/each}
       </ul>
       <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
@@ -328,21 +327,21 @@
         <table class="data-table">
           <thead>
             <tr>
-              <th>Prerequisite ID</th>
-              <th>Direction</th>
-              <th>Dependent ID</th>
+              <th>{appState.locale==="id"?"ID prasyarat":"Prerequisite ID"}</th>
+              <th>{appState.locale==="id"?"Arah":"Direction"}</th>
+              <th>{appState.locale==="id"?"ID dependen":"Dependent ID"}</th>
             </tr>
           </thead>
           <tbody>
             {#if graphOutput.result.accessible_alternative.edge_rows.length === 0}
               <tr>
-                <td colspan="3">No visible directed edges in current bound.</td>
+                <td colspan="3">{appState.locale==="id"?"Tidak ada relasi berarah dalam batas tampilan.":"No visible directed edges in current bound."}</td>
               </tr>
             {:else}
               {#each graphOutput.result.accessible_alternative.edge_rows as row}
-                <tr>
+                <tr data-prerequisite={row.prerequisite_id} data-dependent={row.dependent_id}>
                   <td class="mono-sm">{row.prerequisite_id}</td>
-                  <td class="mono-sm">prerequisite → dependent</td>
+                  <td class="mono-sm">{appState.locale==="id"?"prasyarat → dependen":"prerequisite → dependent"}</td>
                   <td class="mono-sm">{row.dependent_id}</td>
                 </tr>
               {/each}

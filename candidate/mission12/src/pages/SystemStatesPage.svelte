@@ -2,6 +2,9 @@
   import { t } from '../lib/i18n/translations';
   import { appState } from '../lib/stores/appState.svelte';
 
+  import { scenarios,runScenario } from '../lib/api/auditScenarios';
+  let selected = $state('OK');
+  const actual = $derived(runScenario(selected));
   const layers = [
     {
       layer: 'Producer (Dataset & Schema Origin)', layerId: 'Producer (Asal Dataset dan Skema)',
@@ -47,6 +50,18 @@
     <h1>{t(appState.locale, 'statesTitle')}</h1>
     <p class="sub">{t(appState.locale, 'statesSubtitle')}</p>
   </div>
+
+  <section class="panel layer-card" aria-labelledby="scenario-heading">
+    <h2 id="scenario-heading">{appState.locale==='id'?'Uji skenario kontrak lokal':'Local contract scenario check'}</h2>
+    <p>{appState.locale==='id'?'Fixture sintetis yang terpisah; tidak mengubah katalog aktual. LOADING, OFFLINE, dan TRANSPORT_ERROR adalah simulasi transport.':'Separate synthetic fixtures; never mutate the actual catalog. LOADING, OFFLINE and TRANSPORT_ERROR are simulated transport conditions.'}</p>
+    <label for="scenario-select">{appState.locale==='id'?'Skenario':'Scenario'}</label>
+    <select id="scenario-select" class="select" bind:value={selected}>{#each scenarios as key}<option value={key}>{key}</option>{/each}</select>
+    <div role="status" aria-live="polite" data-scenario={selected} data-producer={actual.producer??''} data-renderer={actual.renderer??''} data-transport={actual.transport??''} data-nodes={actual.nodes} data-edges={actual.edges} data-points={actual.points}>
+      <p class="mono-sm">{appState.locale==='id'?'Transport':'Transport'}: {actual.transport??'—'} · Producer: {actual.producer??'—'} · Renderer: {actual.renderer??'—'}</p>
+      <p>{appState.locale==='id'?'Simpul / relasi / titik':'Nodes / edges / points'}: {actual.nodes} / {actual.edges} / {actual.points}</p>
+      {#if actual.diagnostic}<p class="mono-sm">{actual.diagnostic}</p>{/if}
+    </div>
+  </section>
 
   {#each layers as group}
     <section class="panel layer-card">

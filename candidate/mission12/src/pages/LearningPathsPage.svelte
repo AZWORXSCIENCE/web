@@ -55,7 +55,7 @@
   </div>
 
   <div class="panel notice-box" role="note">
-    <span class="badge badge-warning">STRUCTURAL ORDER ONLY</span>
+    <span class="badge badge-warning">{appState.locale==="id"?"URUTAN STRUKTURAL SAJA":"STRUCTURAL ORDER ONLY"}</span>
     <p>{t(appState.locale, 'pathsNotice')}</p>
   </div>
 
@@ -76,10 +76,10 @@
     </div>
   </div>
 
-  <section class="panel svg-card" aria-label="Learning path sequence diagram">
+  <section class="panel svg-card" aria-label={appState.locale==="id"?"Diagram urutan belajar":"Learning path sequence diagram"}>
     <div class="svg-head">
       <span class="mono-sm">{t(appState.locale, 'graphEdgeDirection')}</span>
-      <span class="badge badge-info">{producerResult.status} · {renderedPath.result.data_class}</span><span class="badge">{renderedPath.result.render_status}</span>
+      <span class="badge badge-info" data-producer-status={producerResult.status} data-query={producerResult.query_digest}>{producerResult.status} · {renderedPath.result.data_class}</span><span class="badge">{renderedPath.result.render_status}</span>
     </div>
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
     <div class="svg-scroll" role="region" aria-label={appState.locale==='id'?'Grafik yang dapat digulir':'Scrollable graphic'} tabindex="0">
@@ -87,7 +87,7 @@
         viewBox="0 0 {renderedPath.viewBox.width} {renderedPath.viewBox.height}"
         class="path-svg"
         role="img"
-        aria-label="Ordered learning path diagram"
+        aria-label={appState.locale==="id"?"Diagram urutan belajar":"Ordered learning path diagram"}
       >
         <defs>
           <marker id="lp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -96,7 +96,7 @@
         </defs>
         {#each renderedPath.edges as edge}
           <path
-            d={edge.pathD}
+            data-prerequisite={edge.prerequisite_id} data-dependent={edge.dependent_id} d={edge.pathD}
             fill="none"
             stroke="var(--color-outline)"
             stroke-width="1.75"
@@ -104,7 +104,7 @@
           />
         {/each}
         {#each renderedPath.nodes as node, idx}
-          <g transform="translate({node.x}, {node.y})">
+          <g data-concept-id={node.id} transform="translate({node.x}, {node.y})">
             <rect
               width={node.width}
               height={node.height}
@@ -129,7 +129,7 @@
     <h2 id="ordered-alt-h">{t(appState.locale, 'pathsOrderedHeading')}</h2>
     <ol class="ordered-list">
       {#each renderedPath.result.accessible_alternative.concept_ids as cid, idx}
-        <li>
+        <li data-concept-id={cid}>
           <a href="/concepts/{cid}" onclick={(e) => go(e, `/concepts/${cid}`)}>
             <span class="step-num mono-sm">{String(idx + 1).padStart(2, '0')}</span>
             <div>
@@ -140,6 +140,14 @@
         </li>
       {/each}
     </ol>
+    <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+    <div class="data-table-wrap" role="region" aria-label={appState.locale==='id'?'Tabel relasi prasyarat':'Prerequisite edge table'} tabindex="0">
+      <table class="data-table"><thead><tr><th>{appState.locale==='id'?'Prasyarat':'Prerequisite'}</th><th>{appState.locale==='id'?'Dependen':'Dependent'}</th></tr></thead><tbody>
+      {#each renderedPath.result.accessible_alternative.edge_rows as row}
+        <tr data-prerequisite={row.prerequisite_id} data-dependent={row.dependent_id}><td class="mono-sm">{row.prerequisite_id}</td><td class="mono-sm">{row.dependent_id}</td></tr>
+      {/each}
+      </tbody></table>
+    </div>
   </section>
 </div>
 

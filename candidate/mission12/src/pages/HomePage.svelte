@@ -24,7 +24,7 @@
       <h1 id="hero-heading">{t(appState.locale, 'heroTitle')}</h1>
       <p class="lead">{t(appState.locale, 'heroLead')}</p>
 
-      <form class="hero-search" onsubmit={submitSearch} role="search" aria-label="Atlas metadata search">
+      <form class="hero-search" onsubmit={submitSearch} role="search" aria-label={appState.locale==="id"?"Pencarian metadata atlas":"Atlas metadata search"}>
         <label class="sr-only" for="home-search-input">{t(appState.locale, 'heroSearchPlaceholder')}</label>
         <input
           id="home-search-input"

@@ -55,7 +55,7 @@
   {appState.announcement}
 </div>
 
-<div class="provenance-strip" role="region" aria-label="Governance status">
+<div class="provenance-strip" role="region" aria-label={appState.locale==="id"?"Status tata kelola":"Governance status"}>
   <div class="container strip-inner">
     <span class="badge badge-warning">L0 · NOASSERTION</span>
     <span class="strip-text">{t(appState.locale, 'syntheticBanner')}</span>
@@ -84,7 +84,7 @@
       </span>
     </a>
 
-    <nav class="desktop-nav" aria-label="Primary">
+    <nav class="desktop-nav" aria-label={appState.locale==="id"?"Navigasi utama":"Primary"}>
       {#each navItems as item}
         <a
           href={item.path}
@@ -117,11 +117,11 @@
         </button>
       </div>
 
-      <label class="sr-only" for="theme-select">Theme</label>
+      <label class="sr-only" for="theme-select">{appState.locale==="id"?"Tema":"Theme"}</label>
       <select
         id="theme-select"
         class="theme-select"
-        aria-label="Theme"
+        aria-label={appState.locale==="id"?"Tema":"Theme"}
         value={appState.themeMode}
         onchange={(e) => appState.setTheme((e.currentTarget.value as ThemeMode))}
       >
@@ -145,7 +145,7 @@
   </div>
 
   {#if mobileMenuOpen}
-    <nav id="mobile-nav-drawer" class="mobile-drawer" aria-label="Mobile primary">
+    <nav id="mobile-nav-drawer" class="mobile-drawer" aria-label={appState.locale==="id"?"Navigasi utama seluler":"Mobile primary"}>
       <div class="container drawer-inner">
         {#each navItems as item}
           <a
@@ -173,7 +173,7 @@
 {#if !appState.contractCheck.ok}
   <div class="container" style="margin-top: 1.5rem;">
     <div class="panel" role="alert" style="padding: 1.25rem; border-color: var(--color-error);">
-      <h2>Contract Verification Failed (Fail-Closed)</h2>
+      <h2>{appState.locale==="id"?"Verifikasi kontrak gagal (akses ditolak)":"Contract Verification Failed (Fail-Closed)"}</h2>
       <p style="margin-top: 0.5rem;">{appState.contractCheck.reason}</p>
     </div>
   </div>

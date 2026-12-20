@@ -31,7 +31,7 @@
   {#if !discipline}
     <section class="panel empty-panel" role="alert">
       <h1>{t(appState.locale, 'notFoundTitle')}</h1>
-      <p style="margin-top: 0.5rem;">Unknown discipline identifier: <code class="mono">{disciplineId}</code></p>
+      <p style="margin-top: 0.5rem;">{appState.locale==="id"?"Pengenal disiplin tidak dikenal: ":"Unknown discipline identifier: "}<code class="mono">{disciplineId}</code></p>
     </section>
   {:else}
     <section class="panel head-panel">
@@ -69,7 +69,7 @@
               <div class="c-top">
                 <code class="mono-sm">{c.id}</code><span class="badge badge-info">{c.status}</span>
                 {#if appState.locale === 'id' && c.idLabel === null}
-                  <span class="badge badge-warning">{t(appState.locale, 'missingTranslationTag')}</span>
+                  <span class="badge badge-warning">{c.status==='PINNED_PRODUCER'?'Label sumber tidak tersedia · ID stabil':t(appState.locale, 'missingTranslationTag')}</span>
                 {/if}
               </div>
               <h3>{appState.locale === 'id' && c.idLabel ? c.idLabel : c.enLabel}</h3>

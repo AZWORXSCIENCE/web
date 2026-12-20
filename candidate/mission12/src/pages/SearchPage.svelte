@@ -64,7 +64,7 @@
       <section class="panel state-box error-border" role="alert">
         <span class="badge badge-error">INVALID_INPUT</span>
         <h2>{t(appState.locale, 'searchInvalidTitle')}</h2>
-        <p class="sub">{outcome.reason}</p>
+        <p class="sub">{appState.locale==='id'?'Kueri harus terdiri dari 1–200 karakter cetak tanpa kode kontrol.':outcome.reason}</p>
       </section>
     {:else if outcome.state === 'NO_RESULTS'}
       <section class="panel state-box">
@@ -74,7 +74,7 @@
       </section>
     {:else}
       <p class="mono-sm" style="margin-bottom: 0.75rem; color: var(--color-on-surface-variant);">
-        {outcome.hits.length} matches · deterministic code-point ID tie-break
+        {outcome.hits.length}{appState.locale==="id"?" kecocokan · urutan ID deterministik":" matches · deterministic code-point ID tie-break"}
       </p>
       <div class="results-list">
         {#each outcome.hits as hit}
@@ -85,7 +85,7 @@
           >
             <div class="hit-top">
               <code class="mono-sm">{hit.concept.id}</code>
-              <span class="badge">{hit.concept.status}</span><span class="badge">{hit.matchField}</span>
+              <span class="badge">{hit.concept.status}</span><span class="badge">{hit.matchField}</span>{#if appState.locale==="id" && hit.concept.idLabel===null}<span class="badge badge-warning">{hit.concept.status==='PINNED_PRODUCER'?'Label sumber tidak tersedia · ID stabil':t(appState.locale,'missingTranslationTag')}</span>{/if}
             </div>
             <h3>
               {appState.locale === 'id' && hit.concept.idLabel
